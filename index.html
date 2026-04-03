@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Veekshita ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       ROOT VARIABLES & RESET
+    ============================================ */
+    :root {
+      --bg: #050508;
+      --purple: #9b59b6;
+      --pink: #e91e8c;
+      --rose: #ff4d8d;
+      --lavender: #c084fc;
+      --glow-purple: rgba(155, 89, 182, 0.35);
+      --glow-pink: rgba(233, 30, 140, 0.3);
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.07);
+      --text-primary: #f0e6ff;
+      --text-dim: rgba(240, 230, 255, 0.55);
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-script: 'Dancing Script', cursive;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================
+       PARTICLE CANVAS
+    ============================================ */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================
+       SECTIONS — full-screen slides
+    ============================================ */
+    .section {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    .section.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ============================================
+       TYPOGRAPHY
+    ============================================ */
+    .headline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .headline em {
+      font-style: italic;
+      color: var(--lavender);
+    }
+
+    .sub {
+      font-family: var(--font-sans);
+      font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+      font-weight: 300;
+      color: var(--text-dim);
+      text-align: center;
+      line-height: 1.8;
+      margin-top: 0.5rem;
+    }
+
+    .script {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: var(--lavender);
+      text-shadow: 0 0 30px var(--glow-purple), 0 0 60px var(--glow-pink);
+    }
+
+    /* ============================================
+       GLASSMORPHISM CARD
+    ============================================ */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 2.5rem 2rem;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    /* ============================================
+       BUTTONS
+    ============================================ */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2.4rem;
+      border-radius: 50px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9b59b6, #e91e8c);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(155, 89, 182, 0.4), 0 0 48px rgba(233, 30, 140, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 36px rgba(155, 89, 182, 0.6), 0 0 72px rgba(233, 30, 140, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--lavender);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(192, 132, 252, 0.08);
+      border-color: rgba(192, 132, 252, 0.6);
+    }
+
+    /* ============================================
+       MUSIC TOGGLE
+    ============================================ */
+    #music-btn {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--lavender);
+      font-size: 1.1rem;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+
+    #music-btn:hover {
+      border-color: var(--lavender);
+    }
+
+    /* ============================================
+       PROGRESS DOTS
+    ============================================ */
+    #progress {
+      position: fixed;
+      right: 1.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(192, 132, 252, 0.25);
+      transition: all 0.4s;
+    }
+
+    .dot.done {
+      background: rgba(192, 132, 252, 0.6);
+    }
+
+    .dot.current {
+      background: var(--lavender);
+      box-shadow: 0 0 8px var(--lavender);
+      transform: scale(1.4);
+    }
+
+    /* ============================================
+       CLICK HINT
+    ============================================ */
+    .click-hint {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.78rem;
+      color: rgba(192, 132, 252, 0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: pulse-hint 2.5s infinite;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    @keyframes pulse-hint {
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 0.85;
+      }
+    }
+
+    /* ============================================
+       SECTION 1 — INTRO
+    ============================================ */
+    #s1 .taglines {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    #s1 .taglines p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+      font-weight: 300;
+      color: var(--text-dim);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.9s ease;
+    }
+
+    #s1 .taglines p.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #s1 .taglines p+p {
+      margin-top: 0.8rem;
+    }
+
+    /* ============================================
+       SECTION 2 — CHAT SCREENSHOT
+    ============================================ */
+    #s2 .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(192, 132, 252, 0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .chat-frame {
+      position: relative;
+      max-width: 340px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .chat-frame img {
+      /* ===== IMAGE PLACEHOLDER: replace "first chat.png" path if needed ===== */
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(155, 89, 182, 0.3);
+      box-shadow:
+        0 0 30px rgba(155, 89, 182, 0.3),
+        0 0 80px rgba(233, 30, 140, 0.12),
+        inset 0 0 30px rgba(0, 0, 0, 0.4);
+      animation: chat-breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes chat-breathe {
+
+      0%,
+      100% {
+        box-shadow: 0 0 30px rgba(155, 89, 182, 0.3), 0 0 80px rgba(233, 30, 140, 0.12);
+      }
+
+      50% {
+        box-shadow: 0 0 50px rgba(155, 89, 182, 0.5), 0 0 100px rgba(233, 30, 140, 0.22);
+      }
+    }
+
+    .chat-caption {
+      margin-top: 1.4rem;
+      text-align: center;
+    }
+
+    /* ============================================
+       SECTION 4 — RELATIONSHIP BUILD (click-through lines)
+    ============================================ */
+    #s4 .line-container {
+      position: relative;
+      min-height: 11rem;
+    }
+
+    .story-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 4vw, 2.2rem);
+      font-weight: 300;
+      color: var(--text-primary);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      position: absolute;
+      width: 100%;
+    }
+
+    .story-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-line.gone {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+
+    /* ============================================
+       SECTION 5 — NAME REVEAL
+    ============================================ */
+    #s5 .name-wrap {
+      margin: 0.5rem 0 1.5rem;
+      text-align: center;
+    }
+
+    #s5 .name-glow {
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 10vw, 7rem);
+      color: #fff;
+      text-shadow:
+        0 0 20px var(--lavender),
+        0 0 60px var(--purple),
+        0 0 100px var(--pink),
+        0 0 160px rgba(233, 30, 140, 0.4);
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+
+      0%,
+      100% {
+        text-shadow: 0 0 20px var(--lavender), 0 0 60px var(--purple), 0 0 100px var(--pink);
+      }
+
+      50% {
+        text-shadow: 0 0 40px #fff, 0 0 80px var(--lavender), 0 0 140px var(--pink);
+      }
+    }
+
+    /* ============================================
+       SECTION 6 — HER SECTION (Photo 1)
+    ============================================ */
+    .photo-portrait {
+      /* ===== IMAGE CONTAINER PLACEHOLDER ===== */
+      width: clamp(160px, 40vw, 240px);
+      height: clamp(200px, 50vw, 300px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      box-shadow: 0 0 40px rgba(155, 89, 182, 0.35), 0 0 80px rgba(233, 30, 140, 0.15);
+      flex-shrink: 0;
+      animation: photo-float 6s ease-in-out infinite;
+    }
+
+    .photo-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    @keyframes photo-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    #s6 .traits {
+      margin: 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .trait-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      color: var(--lavender);
+      background: rgba(192, 132, 252, 0.06);
+      animation: tag-appear 0.5s ease both;
+    }
+
+    @keyframes tag-appear {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .trait-tag:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .trait-tag:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+
+    .trait-tag:nth-child(3) {
+      animation-delay: 0.34s;
+    }
+
+    .trait-tag:nth-child(4) {
+      animation-delay: 0.46s;
+    }
+
+    .singing-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 2.8vw, 1.3rem);
+      color: var(--lavender);
+      text-align: center;
+      margin-top: 0.8rem;
+      opacity: 0.85;
+    }
+
+    /* ============================================
+       SECTION 7 — EMOTIONAL DEPTH
+    ============================================ */
+    #s7 .depth-lines p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      text-align: center;
+      line-height: 2;
+      color: var(--text-dim);
+    }
+
+    #s7 .depth-lines p strong {
+      color: var(--text-primary);
+      font-weight: 400;
+    }
+
+    /* ============================================
+       SECTION 8 — DISTANCE
+    ============================================ */
+    #s8 .distance-visual {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .city-pill {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 3vw, 1.3rem);
+      font-style: italic;
+      color: var(--lavender);
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      border-radius: 50px;
+    }
+
+    .distance-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--purple), transparent, var(--pink));
+      position: relative;
+      animation: shimmer-line 3s linear infinite;
+    }
+
+    @keyframes shimmer-line {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    /* ============================================
+       SECTION 9 — PERSONAL TOUCH
+    ============================================ */
+    #s9 .nickname {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--rose);
+      text-shadow: 0 0 30px rgba(255, 77, 141, 0.5), 0 0 60px rgba(233, 30, 140, 0.3);
+      text-align: center;
+    }
+
+    /* ============================================
+       SECTION 10 — INTERACTIVE
+    ============================================ */
+    #s10 .trust-response {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+      font-style: italic;
+      color: var(--lavender);
+      text-align: center;
+      margin: 1.2rem 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.6s ease;
+    }
+
+    #s10 .trust-response.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Photo 2 reveal */
+    .photo-reveal {
+      /* ===== PHOTO 2 PLACEHOLDER ===== */
+      width: clamp(140px, 35vw, 200px);
+      height: clamp(180px, 45vw, 260px);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      box-shadow: 0 0 40px rgba(155, 89, 182, 0.35), 0 0 80px rgba(233, 30, 140, 0.15);
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      margin: 1rem auto;
+    }
+
+    .photo-reveal.show {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .photo-reveal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* ============================================
+       SECTION 12 — PROPOSAL
+    ============================================ */
+    #s12 .proposal-card {
+      max-width: 580px;
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(192, 132, 252, 0.18);
+      border-radius: 24px;
+      background: rgba(155, 89, 182, 0.04);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 60px rgba(155, 89, 182, 0.15), 0 0 120px rgba(233, 30, 140, 0.08);
+    }
+
+    #s12 .proposal-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+      font-weight: 300;
+      line-height: 2.1;
+      text-align: center;
+      color: var(--text-primary);
+    }
+
+    #s12 .proposal-text em {
+      color: var(--lavender);
+      font-style: italic;
+    }
+
+    #s12 .proposal-final {
+      margin-top: 2rem;
+      font-family: var(--font-script);
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--rose);
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255, 77, 141, 0.5);
+    }
+
+    /* ============================================
+       SECTION 13 — YES / NO Buttons
+    ============================================ */
+    .btn-yes {
+      padding: 1rem 3.5rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #9b59b6, #e91e8c);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      box-shadow: 0 0 28px rgba(155, 89, 182, 0.5), 0 0 60px rgba(233, 30, 140, 0.25);
+      transition: all 0.3s ease;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 50px rgba(155, 89, 182, 0.7), 0 0 80px rgba(233, 30, 140, 0.4);
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      14% {
+        transform: scale(1.06);
+      }
+
+      28% {
+        transform: scale(1);
+      }
+
+      42% {
+        transform: scale(1.04);
+      }
+
+      70% {
+        transform: scale(1);
+      }
+    }
+
+    .btn-no {
+      padding: 0.65rem 1.8rem;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      background: transparent;
+      color: rgba(192, 132, 252, 0.4);
+      border: 1px solid rgba(192, 132, 252, 0.2);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      transition: all 0.2s ease;
+      position: absolute;
+      /* moves around on hover */
+    }
+
+    /* ============================================
+       SECTION 14 — END SCREEN
+    ============================================ */
+    #s14 .end-message {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 4vw, 2.2rem);
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    #s14 .end-nickname {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: var(--rose);
+      text-shadow: 0 0 30px rgba(255, 77, 141, 0.5);
+    }
+
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: heart-fall 4s ease-in forwards;
+      opacity: 0;
+    }
+
+    @keyframes heart-fall {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(720deg);
+      }
+    }
+
+    /* ============================================
+       TYPING ANIMATION
+    ============================================ */
+    .typing-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+      color: var(--text-dim);
+      text-align: center;
+      border-right: 2px solid var(--lavender);
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: type-in 2.5s steps(38, end) 0.5s forwards, blink 0.8s step-end 3.1s infinite;
+    }
+
+    @keyframes type-in {
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    /* ============================================
+       DIVIDER
+    ============================================ */
+    .glow-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple), transparent);
+      margin: 1.2rem auto;
+    }
+
+    /* ============================================
+       UTILITIES
+    ============================================ */
+    .mt-1 {
+      margin-top: 0.6rem;
+    }
+
+    .mt-2 {
+      margin-top: 1.2rem;
+    }
+
+    .mt-3 {
+      margin-top: 2rem;
+    }
+
+    .flex-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flex-col {
+      flex-direction: column;
+    }
+
+    .gap-1 {
+      gap: 0.8rem;
+    }
+
+    .gap-2 {
+      gap: 1.5rem;
+    }
+
+    /* scroll helper for overflow on small screens */
+    .section.scrollable {
+      overflow-y: auto;
+      justify-content: flex-start;
+      padding-top: 10vh;
+      padding-bottom: 10vh;
+    }
+
+    /* ============================================
+       RESPONSIVE TWEAKS
+    ============================================ */
+    @media (max-width: 480px) {
+      .photo-portrait {
+        width: 130px;
+        height: 170px;
+      }
+
+      .photo-reveal {
+        width: 120px;
+        height: 160px;
+      }
+
+      #s12 .proposal-card {
+        padding: 2rem 1.2rem;
+      }
+
+      #progress {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================
+     BACKGROUND PARTICLE CANVAS
+============================================ -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ============================================
+     MUSIC TOGGLE
+============================================ -->
+  <button id="music-btn" title="Toggle music" aria-label="Toggle music">♪</button>
+  <!-- Background ambient audio — replace src with your preferred romantic instrumental -->
+  <audio id="bg-music" loop>
+    <source src="Until_I_Found_You.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ============================================
+     PROGRESS INDICATOR
+============================================ -->
+  <nav id="progress" aria-label="Story progress"></nav>
+
+  <!-- CLICK HINT -->
+  <p class="click-hint" id="click-hint">tap anywhere to continue</p>
+
+  <!-- ============================================
+     HEARTS CONTAINER (end celebration)
+============================================ -->
+  <div class="hearts-container" id="hearts"></div>
+
+  <!-- ================================================================
+     SECTION 1 — INTRO
+================================================================ -->
+  <section class="section active" id="s1" data-index="0">
+    <div class="taglines">
+      <p id="tag1">Some things… just happen unexpectedly.</p>
+      <p id="tag2">And somehow… they change everything.</p>
+    </div>
+    <button class="btn btn-primary" id="start-btn">Start</button>
+  </section>
+
+  <!-- ================================================================
+     SECTION 2 — CHAT ORIGIN
+================================================================ -->
+  <section class="section scrollable" id="s2" data-index="1">
+    <p class="section-label">Where it began</p>
+
+    <!-- TYPING ANIMATION -->
+    <div class="typing-text" id="typing-s2">It started with a random conversation...</div>
+
+    <!-- ===== CHAT SCREENSHOT — replace path to "first chat.png" if needed ===== -->
+    <div class="chat-frame mt-2">
+      <img src="first chat.png" alt="First conversation screenshot" loading="lazy" />
+    </div>
+
+    <div class="chat-caption mt-2">
+      <p class="headline" style="font-size:clamp(1rem,2.8vw,1.4rem);">Just two people… talking like strangers.</p>
+      <p class="sub mt-1">Or at least… that's what it seemed like.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 3 — EMOTIONAL SHIFT
+================================================================ -->
+  <section class="section" id="s3" data-index="2">
+    <div class="glass flex-center flex-col" style="gap:1rem;">
+      <p class="headline">But something felt <em>different</em>...</p>
+      <div class="glow-divider"></div>
+      <p class="headline" style="color:var(--lavender);">You weren't just another person.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 4 — RELATIONSHIP BUILD (click-through lines)
+================================================================ -->
+  <section class="section" id="s4" data-index="3">
+    <div class="line-container" id="story-lines">
+      <p class="story-line" data-line="0">You became my friend...</p>
+      <p class="story-line" data-line="1">Then my best friend...</p>
+      <p class="story-line" data-line="2">And without realizing...</p>
+      <p class="story-line" data-line="3">You became something more.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 5 — NAME REVEAL
+================================================================ -->
+  <section class="section" id="s5" data-index="4">
+    <div style="text-align:center;">
+      <p class="headline" style="color:var(--text-dim); font-size:clamp(1rem,2.8vw,1.4rem);">Dramatic pause…</p>
+      <div class="name-wrap">
+        <span class="name-glow">Veekshita</span>
+      </div>
+      <p class="headline" style="font-size:clamp(1rem,3vw,1.6rem);">Yeah… it was always <em>you</em>.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 6 — HER SECTION (Photo 1)
+================================================================ -->
+  <section class="section scrollable" id="s6" data-index="5">
+    <div class="flex-center" style="gap:2rem; flex-wrap:wrap; max-width:700px; width:100%;">
+
+      <!-- ===== PHOTO 1 PLACEHOLDER: cheerful photo in purple wrap dress ===== -->
+      <div class="photo-portrait">
+        <img src="Photo 1.png" alt="Veekshita — photo one" loading="lazy" />
+      </div>
+
+      <div class="flex-center flex-col gap-1" style="flex:1; min-width:200px;">
+        <p class="headline">You're not just special...</p>
+        <p class="headline" style="color:var(--lavender); font-style:italic;">You're rare.</p>
+        <div class="glow-divider"></div>
+        <div class="traits">
+          <span class="trait-tag">Boxer 🥊</span>
+          <span class="trait-tag">Topper 📚</span>
+          <span class="trait-tag">Coder 💻</span>
+          <span class="trait-tag">Singer 🎶</span>
+        </div>
+        <p class="singing-line">"And your voice… the way you sing…<br />it <em>stays</em>."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 7 — EMOTIONAL DEPTH
+================================================================ -->
+  <section class="section" id="s7" data-index="6">
+    <div class="glass" style="max-width:520px;">
+      <div class="depth-lines">
+        <p>You've been through things...</p>
+        <p>That most people <strong>wouldn't understand.</strong></p>
+        <p>And still...</p>
+        <p><strong>You smile.</strong></p>
+        <p><strong>You fight.</strong></p>
+        <p><strong>You shine.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 8 — LONG DISTANCE
+================================================================ -->
+  <section class="section" id="s8" data-index="7">
+    <div style="text-align:center; max-width:500px; width:100%;">
+      <div class="distance-visual">
+        <div class="city-pill">Kolkata</div>
+        <div class="distance-line"></div>
+        <div class="city-pill">Bangalore</div>
+      </div>
+      <p class="headline" style="font-size:clamp(1rem,3vw,1.6rem); margin-top:0.5rem;">Miles apart...</p>
+      <p class="headline" style="color:var(--lavender); font-size:clamp(1rem,3vw,1.6rem);">But somehow...</p>
+      <p class="headline" style="font-size:clamp(1rem,3vw,1.6rem);">You feel <em>right here</em>.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 9 — PERSONAL TOUCH
+================================================================ -->
+  <section class="section" id="s9" data-index="8">
+    <div style="text-align:center;">
+      <p class="sub" style="margin-bottom:1rem; font-size:1rem;">And yeah...</p>
+      <div class="nickname">MyBabyGurll ❤️</div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 10 — INTERACTIVE
+================================================================ -->
+  <section class="section" id="s10" data-index="9">
+    <div class="flex-center flex-col gap-2" style="text-align:center; max-width:520px; width:100%;">
+
+      <!-- Step A: Trust button -->
+      <div id="trust-step">
+        <p class="headline" style="margin-bottom:1.8rem;">One question.</p>
+        <button class="btn btn-primary" id="trust-btn">Do you trust me?</button>
+        <p class="trust-response" id="trust-resp">Good... because this matters.</p>
+      </div>
+
+      <!-- Step B: "One more thing" button (hidden initially) -->
+      <div id="more-step" style="display:none; text-align:center;">
+        <button class="btn btn-ghost" id="more-btn">One more thing...</button>
+
+        <!-- ===== PHOTO 2 PLACEHOLDER: elegant navy dress ===== -->
+        <div class="photo-reveal" id="photo2-reveal">
+          <img src="Photo 2.png" alt="Veekshita — photo two" loading="lazy" />
+        </div>
+
+        <p class="headline mt-1" id="more-text1" style="opacity:0; transition: opacity 0.7s 0.3s;">
+          I don't say this often...
+        </p>
+        <p class="headline mt-1" id="more-text2"
+          style="opacity:0; transition: opacity 0.7s 0.8s; color:var(--lavender);">
+          But you... you changed something in me.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 11 — FINAL BUILD-UP
+================================================================ -->
+  <section class="section" id="s11" data-index="10">
+    <div class="glass" style="text-align:center;">
+      <p class="headline" style="font-size:clamp(1.1rem,3.2vw,1.9rem);">These 11–12 days weren't normal...</p>
+      <div class="glow-divider"></div>
+      <p class="headline" style="color:var(--lavender); font-style:italic; font-size:clamp(1.1rem,3.2vw,1.9rem);">
+        They meant something.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 12 — FINAL PROPOSAL
+================================================================ -->
+  <section class="section scrollable" id="s12" data-index="11">
+    <div class="proposal-card">
+      <p class="proposal-text">
+        I'm not the most romantic person…<br />
+        But with you… <em>I want to be.</em><br /><br />
+        Not just for today…<br />
+        Not just for now…<br /><br />
+        But for every moment we haven't lived yet.<br /><br />
+        So…
+      </p>
+      <p class="proposal-final">Veekshita…</p>
+      <p class="proposal-text" style="margin-top:1.2rem;">
+        Will you stay with me… as my forever? ❤️
+      </p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 13 — YES / NO
+================================================================ -->
+  <section class="section" id="s13" data-index="12">
+    <div class="flex-center flex-col gap-2" style="text-align:center; position:relative; min-height:200px; width:100%;">
+      <p class="sub" style="font-size:0.9rem; margin-bottom:0.5rem;">Take your time.</p>
+      <button class="btn-yes" id="yes-btn">YES ❤️</button>
+      <button class="btn-no" id="no-btn">NO 😏</button>
+    </div>
+  </section>
+
+  <!-- ================================================================
+     SECTION 14 — END SCREEN
+================================================================ -->
+  <section class="section" id="s14" data-index="13">
+    <div style="text-align:center;">
+      <p class="end-message">You just made me the happiest person alive,</p>
+      <p class="end-nickname mt-1">MyBabyGurll ❤️</p>
+      <p class="sub mt-2" style="font-size:0.85rem; opacity:0.5;">forever starts now.</p>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+  <script>
+    // ============================================================
+    //  PARTICLE SYSTEM
+    // ============================================================
+    (function () {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, particles = [];
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Create particles
+      function Particle() {
+        this.reset();
+      }
+      Particle.prototype.reset = function () {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.r = Math.random() * 1.8 + 0.4;
+        this.vx = (Math.random() - 0.5) * 0.22;
+        this.vy = (Math.random() - 0.5) * 0.22;
+        this.alpha = Math.random() * 0.5 + 0.1;
+        // Alternate between purple and pink tones
+        const hues = [270, 290, 310, 330, 200];
+        this.hue = hues[Math.floor(Math.random() * hues.length)];
+      };
+      Particle.prototype.update = function () {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < -5 || this.x > W + 5 || this.y < -5 || this.y > H + 5) this.reset();
+      };
+      Particle.prototype.draw = function () {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 80%, 75%, ${this.alpha})`;
+        ctx.fill();
+      };
+
+      for (let i = 0; i < 140; i++) particles.push(new Particle());
+
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    // ============================================================
+    //  MUSIC TOGGLE
+    // ============================================================
+    const musicBtn = document.getElementById('music-btn');
+    const bgMusic  = document.getElementById('bg-music');
+    let musicOn    = false;
+
+    // Check if a real audio source exists (handles <source> child element)
+    function hasAudioSrc() {
+      const srcEl = bgMusic.querySelector('source');
+      return (srcEl && srcEl.src) || (bgMusic.src && bgMusic.src !== window.location.href);
+    }
+
+    function startMusic() {
+      if (!hasAudioSrc() || musicOn) return;
+      bgMusic.volume = 0.55;
+      bgMusic.play().then(() => {
+        musicOn = true;
+        musicBtn.textContent = '♫';
+      }).catch(() => { /* autoplay blocked — user must click ♪ */ });
+    }
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!hasAudioSrc()) return;
+      if (musicOn) {
+        bgMusic.pause();
+        musicBtn.textContent = '♪';
+        musicOn = false;
+      } else {
+        bgMusic.play().then(() => {
+          musicOn = true;
+          musicBtn.textContent = '♫';
+        }).catch(() => {});
+      }
+    });
+
+    // ============================================================
+    //  SLIDE CONTROLLER
+    // ============================================================
+    const TOTAL_SECTIONS = 14;
+    const sections = Array.from({ length: TOTAL_SECTIONS }, (_, i) =>
+      document.getElementById('s' + (i + 1))
+    );
+    let current = 0;
+    let locked = false; // prevent rapid-fire clicks
+    let s4Line = -1;    // tracks relationship build sub-lines
+    let s10Phase = 0;     // 0=trust, 1=more
+    let s10Trusted = false;
+
+    // Build progress dots
+    const progressNav = document.getElementById('progress');
+    const dots = sections.map((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' current' : '');
+      progressNav.appendChild(d);
+      return d;
+    });
+
+    function updateDots() {
+      dots.forEach((d, i) => {
+        d.className = 'dot' + (i < current ? ' done' : i === current ? ' current' : '');
+      });
+    }
+
+    function goTo(index) {
+      if (index < 0 || index >= TOTAL_SECTIONS) return;
+      if (locked) return;
+      locked = true;
+
+      // Hide old
+      sections[current].classList.remove('active');
+
+      current = index;
+      const sec = sections[current];
+
+      // Show new
+      sec.classList.add('active');
+      updateDots();
+
+      // Section-specific init
+      onSectionEnter(current);
+
+      setTimeout(() => { locked = false; }, 900);
+    }
+
+    function advance() {
+      // Section 4 special: click-through story lines
+      if (current === 3) {       // s4 (0-indexed)
+        advanceS4(); return;
+      }
+      // Section 10 special: interactive
+      if (current === 9) {
+        // handled by buttons — do nothing on raw click
+        return;
+      }
+      // Section 13: yes/no — do nothing on raw click
+      if (current === 12) return;
+      // Section 14: end — do nothing
+      if (current === 13) return;
+
+      goTo(current + 1);
+    }
+
+    // ============================================================
+    //  GLOBAL CLICK TO ADVANCE
+    // ============================================================
+    document.addEventListener('click', (e) => {
+      // Don't advance for button clicks — they handle themselves
+      if (e.target.closest('button') || e.target.closest('#music-btn')) return;
+      advance();
+    });
+
+    // Hint visibility
+    document.getElementById('click-hint').style.display = 'block';
+    function updateHint() {
+      const noHint = [9, 12, 13]; // s10, s13, s14
+      document.getElementById('click-hint').style.visibility =
+        noHint.includes(current) ? 'hidden' : 'visible';
+    }
+
+    // ============================================================
+    //  START BUTTON
+    // ============================================================
+    document.getElementById('start-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      startMusic(); // auto-start music on first real user gesture
+      goTo(1);
+    });
+
+    // ============================================================
+    //  SECTION 1 INTRO — animate taglines
+    // ============================================================
+    function initS1() {
+      const t1 = document.getElementById('tag1');
+      const t2 = document.getElementById('tag2');
+      t1.classList.remove('show'); t2.classList.remove('show');
+      setTimeout(() => t1.classList.add('show'), 400);
+      setTimeout(() => t2.classList.add('show'), 1200);
+    }
+    initS1(); // run on load
+
+    // ============================================================
+    //  SECTION 2 — restart typing animation on re-enter
+    // ============================================================
+    function initS2() {
+      const el = document.getElementById('typing-s2');
+      el.style.animation = 'none';
+      void el.offsetWidth; // reflow
+      el.style.animation = '';
+    }
+
+    // ============================================================
+    //  SECTION 4 — click-through relationship lines
+    // ============================================================
+    const s4Lines = Array.from(document.querySelectorAll('#story-lines .story-line'));
+    s4Line = -1;
+
+    function resetS4() {
+      s4Lines.forEach(l => l.className = 'story-line');
+      s4Line = -1;
+    }
+
+    function advanceS4() {
+      if (locked) return;
+
+      // hide current visible
+      const currentVisible = s4Lines.find(l => l.classList.contains('visible'));
+      if (currentVisible) {
+        currentVisible.classList.remove('visible');
+        currentVisible.classList.add('gone');
+        setTimeout(() => currentVisible.classList.remove('gone'), 700);
+      }
+
+      s4Line++;
+      if (s4Line < s4Lines.length) {
+        const next = s4Lines[s4Line];
+        setTimeout(() => {
+          next.classList.add('visible');
+        }, currentVisible ? 350 : 0);
+      } else {
+        // All lines done — advance to next section
+        goTo(current + 1);
+      }
+    }
+
+    // ============================================================
+    //  SECTION 10 — INTERACTIVE
+    // ============================================================
+    const trustBtn = document.getElementById('trust-btn');
+    const trustResp = document.getElementById('trust-resp');
+    const moreStep = document.getElementById('more-step');
+    const moreBtn = document.getElementById('more-btn');
+    const photo2Reveal = document.getElementById('photo2-reveal');
+    const moreText1 = document.getElementById('more-text1');
+    const moreText2 = document.getElementById('more-text2');
+
+    trustBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (s10Trusted) return;
+      s10Trusted = true;
+      trustBtn.disabled = true;
+      trustBtn.style.opacity = '0.5';
+      trustResp.classList.add('show');
+
+      // Show next step after a moment
+      setTimeout(() => {
+        moreStep.style.display = 'block';
+      }, 1400);
+    });
+
+    moreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      moreBtn.disabled = true;
+      moreBtn.style.opacity = '0';
+
+      setTimeout(() => {
+        photo2Reveal.classList.add('show');
+        moreText1.style.opacity = '1';
+        moreText2.style.opacity = '1';
+      }, 300);
+
+      // Auto-advance to next section after reading
+      setTimeout(() => {
+        goTo(current + 1);
+      }, 4000);
+    });
+
+    // ============================================================
+    //  SECTION 13 — YES / NO BUTTONS
+    // ============================================================
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+
+    yesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      launchHearts();
+      setTimeout(() => goTo(13), 1200);
+    });
+
+    // NO button — runs away on hover
+    noBtn.addEventListener('mouseenter', () => {
+      const sec = document.getElementById('s13');
+      const rect = sec.getBoundingClientRect();
+      const maxX = rect.width - 120;
+      const maxY = rect.height - 60;
+      const x = Math.random() * maxX - maxX / 2;
+      const y = Math.random() * maxY - maxY / 2;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    noBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // Gently tease — don't allow "no"
+      noBtn.textContent = 'Not a chance 😏';
+      setTimeout(() => { noBtn.textContent = 'NO 😏'; }, 1200);
+    });
+
+    // ============================================================
+    //  HEART CELEBRATION
+    // ============================================================
+    function launchHearts() {
+      const container = document.getElementById('hearts');
+      container.innerHTML = '';
+      const emojis = ['❤️', '💜', '💗', '💖', '🌸', '✨', '💫', '🌟'];
+      for (let i = 0; i < 60; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart-particle';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.top = Math.random() * 100 + 'vh';
+        h.style.animationDelay = Math.random() * 1.5 + 's';
+        h.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+        h.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+        container.appendChild(h);
+      }
+    }
+
+    // ============================================================
+    //  ON-SECTION-ENTER HOOKS
+    // ============================================================
+    function onSectionEnter(idx) {
+      updateHint();
+      switch (idx) {
+        case 0: initS1(); break;
+        case 1: initS2(); break;
+        case 3: resetS4(); advanceS4(); break;  // start first line
+        case 9:  // section 10 — reset interactive state on re-enter
+          s10Trusted = false;
+          trustBtn.disabled = false; trustBtn.style.opacity = '';
+          trustResp.classList.remove('show');
+          moreStep.style.display = 'none';
+          photo2Reveal.classList.remove('show');
+          moreText1.style.opacity = '0';
+          moreText2.style.opacity = '0';
+          moreBtn.disabled = false; moreBtn.style.opacity = '';
+          break;
+        default: break;
+      }
+    }
+
+    // ============================================================
+    //  KEYBOARD NAVIGATION (optional — spacebar / arrow)
+    // ============================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'ArrowDown') {
+        e.preventDefault();
+        advance();
+      }
+    });
+
+  </script>
+</body>
+
+</html>
